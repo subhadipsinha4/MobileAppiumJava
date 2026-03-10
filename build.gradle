@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group 'com.mobile.automation'
+version '1.0-SNAPSHOT'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    implementation 'io.appium:java-client:8.3.0'
+    implementation 'org.seleniumhq.selenium:selenium-java:4.8.0'
+    testImplementation 'org.testng:testng:7.5'
+}
+
+test {
+    systemProperties System.getProperties()
+    useTestNG() {
+        suites 'src/test/resources/android/suite.xml'
+        if (System.getProperty("groups") != null) {
+            includeGroups System.getProperty("groups")
+        }
+        useDefaultListeners = true
+    }
+    testLogging.showStandardStreams = true
+
+}
